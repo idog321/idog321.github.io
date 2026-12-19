@@ -132,6 +132,7 @@ export default defineConfig({
         'https://topokit.ca/maps/sources/',
         'https://topokit.ca/compare/avenza-maps/',
         'https://topokit.ca/compare/gaia-gps/',
+        'https://topokit.ca/compare/mapit-gis/',
         'https://topokit.ca/privacy',
         'https://topokit.ca/terms',
         'https://topokit.ca/support',
