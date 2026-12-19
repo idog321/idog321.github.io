@@ -1,0 +1,1404 @@
+/* The comparison pages: TopoKit beside one other app. The bar, the footer, and the
+   App Store panel are style.css's. The look is the front page's: the orange italic
+   accent, the device shot at the top, the charcoal band. */
+
+.cmp-wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.cmp h1,
+.cmp h2 {
+  font-family: var(--font-logo);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  color: var(--color-text);
+}
+
+.cmp h1 em,
+.cmp h2 em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.cmp h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.cmp p {
+  color: var(--color-text-muted);
+}
+
+.cmp p a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.cmp p a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+/* ---- Top: the claim, the button, the app itself ---- */
+.cmp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: 3.5rem;
+  align-items: center;
+  padding-top: 2.75rem;
+  padding-bottom: 4.5rem;
+}
+
+.cmp-hero h1 {
+  font-size: clamp(2.1rem, 4.3vw, 3.2rem);
+}
+
+.cmp-lede {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  margin-top: 1.1rem;
+  max-width: 32em;
+}
+
+.cmp .cmp-byline {
+  font-size: 0.82rem;
+  color: var(--color-text-light);
+  margin-top: 1.4rem;
+}
+
+.cmp-hero .maps-page .map-get {
+  margin: 1.75rem 0 0;
+}
+
+/* The words may wrap where the column is narrow; the badge and the date don't. */
+.cmp-hero .maps-page .promo-words {
+  white-space: normal;
+}
+
+.cmp-hero .maps-page .store-btn {
+  flex-shrink: 0;
+}
+
+.cmp-hero .maps-page .promo-words em {
+  white-space: nowrap;
+}
+
+.cmp-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- The story: a heading on the left, dated or named facts on the right ---- */
+.cmp-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: 4rem;
+  align-items: start;
+  padding-bottom: 5.5rem;
+}
+
+.cmp-story > div > p {
+  margin-top: 0.9rem;
+  max-width: 26em;
+}
+
+/* Where a fact comes from: quiet, but there. */
+.cmp-src {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.cmp .cmp-src a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 34, 31, 0.25);
+  text-underline-offset: 0.2em;
+}
+
+.cmp .cmp-src a:hover {
+  color: var(--color-text);
+}
+
+/* ---- Side by side, on topo lines ---- */
+.cmp-band {
+  background-color: #1A1B1D;
+  /* TopoKit's real contours round Tin Hat Mountain */
+  background-image: url("/Images/compare/topo-lines.svg");
+  background-position: 38% 45%;
+  background-size: cover;
+  padding: 5rem 0 4.5rem;
+}
+
+.cmp .cmp-band h2 {
+  color: #fff;
+}
+
+.cmp-table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+  margin-top: 2.25rem;
+}
+
+.cmp-table th,
+.cmp-table td {
+  padding: 1.05rem 1.5rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.cmp-table thead th {
+  font-family: var(--font-logo);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  padding-top: 1.2rem;
+  padding-bottom: 1.2rem;
+}
+
+.cmp-table thead td {
+  width: 24%;
+}
+
+/* The table is taller than the window, so the two names stay under the top bar (53 pixels) while it scrolls. */
+.cmp-table thead th,
+.cmp-table thead td {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 53px;
+  background: #1a1b1d; /* the band's colour, so the rows don't show through */
+}
+
+.cmp-table thead .us {
+  background: #31271a; /* TopoKit's tint on that colour */
+}
+
+.cmp-table tbody th {
+  padding-left: 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* A heading between rows, such as "Files it opens". */
+.cmp-table .cmp-group th {
+  padding-top: 2.4rem;
+  font-family: var(--font-logo);
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+/* TopoKit's column, lit. */
+.cmp-table .us {
+  background: rgba(255, 149, 0, 0.1);
+}
+
+.cmp-table thead .us {
+  border-radius: 16px 16px 0 0;
+}
+
+.cmp-table tbody tr:last-child th,
+.cmp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cmp-table tbody tr:last-child .us {
+  border-radius: 0 0 16px 16px;
+}
+
+.cmp-table td strong {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.cmp-table td span {
+  display: block;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-top: 0.2rem;
+}
+
+.cmp .cmp-note {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 1.75rem;
+  max-width: 54rem;
+}
+
+.cmp .cmp-note a,
+.cmp .cmp-table a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cmp .cmp-note a:hover,
+.cmp .cmp-table a:hover {
+  color: #fff;
+}
+
+/* ---- The close ---- */
+.cmp-close {
+  text-align: center;
+  padding-top: 6.5rem;
+}
+
+.cmp-close h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+}
+
+/* style.css caps .maps-page at 760px and leaves it at the left of a wider column. */
+.cmp-close .maps-page,
+.cmp-hub-foot .maps-page {
+  max-width: none;
+}
+
+.cmp-close .maps-page .map-get {
+  justify-content: center;
+  margin: 2rem 0 0;
+}
+
+.cmp .cmp-price {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  max-width: 36rem;
+  margin: 1.6rem auto 0;
+}
+
+/* ---- The list of comparisons ---- */
+.cmp-more {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.cmp .cmp-more h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.cmp-hub-item {
+  background: var(--color-surface);
+  border: 1px solid rgba(35, 34, 31, 0.08);
+  border-radius: var(--radius-lg);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.cmp-hub-item:hover {
+  border-color: rgba(255, 149, 0, 0.65);
+  transform: translateY(-1px);
+}
+
+.cmp .cmp-go {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ad5500; /* the one dark orange for small text: 4.5 to 1 on white and on the paper */
+}
+
+.cmp-go::after {
+  content: ' \2192';
+}
+
+/* Under the first table: the ways further down the page, side by side */
+.cmp .cmp-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2.5rem;
+  margin-top: 1.6rem;
+}
+
+.cmp-hub-head {
+  max-width: 46rem;
+  padding-top: 3.5rem;
+  padding-bottom: 2.75rem;
+}
+
+.cmp-hub-head h1 {
+  font-size: clamp(2.1rem, 4.3vw, 3.2rem);
+}
+
+.cmp-hub-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  column-gap: 3rem;
+  align-items: center;
+  padding: 2.25rem 2.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cmp-hub-item h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+}
+
+.cmp-hub-item p {
+  margin-top: 0.6rem;
+  line-height: 1.6;
+}
+
+.cmp-mini {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.cmp-mini thead td {
+  width: 34%;
+}
+
+.cmp-mini thead th:last-child {
+  width: 30%;
+}
+
+.cmp-mini th,
+.cmp-mini td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65rem 0.9rem 0.65rem 0;
+  border-bottom: 1px solid var(--color-border);
+  line-height: 1.4;
+}
+
+.cmp-mini tbody tr:last-child th,
+.cmp-mini tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cmp-mini thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.cmp-mini tbody th {
+  width: 34%;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.cmp-mini td {
+  color: var(--color-text-muted);
+}
+
+.cmp-mini td:nth-child(2) {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cmp-hub-foot {
+  padding-top: 2.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.cmp-hub-foot .maps-page .map-get {
+  justify-content: center;
+  margin: 0;
+}
+
+/* ---- Tablets and phones ---- */
+@media (max-width: 900px) {
+  .cmp-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 3.5rem;
+  }
+
+  .cmp-hero-media {
+    margin-top: 2.5rem;
+  }
+
+  .cmp-story {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+  }
+
+  .cmp-hub-item {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .cmp-wrap {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .cmp-hero {
+    padding-top: 2rem;
+  }
+
+  .cmp-story {
+    padding-bottom: 4rem;
+  }
+
+  .cmp-src {
+    white-space: normal;
+  }
+
+  .cmp-band {
+    padding: 3.5rem 0 3.25rem;
+    /* the tall table enlarges the lines here, so a charcoal veil keeps them as faint as on a Mac */
+    background-image: linear-gradient(rgba(26, 27, 29, 0.45), rgba(26, 27, 29, 0.45)), url("/Images/compare/topo-lines.svg");
+  }
+
+  .cmp-table {
+    margin-top: 1.5rem;
+  }
+
+  .cmp-table tbody th {
+    color: #fff;
+  }
+
+  .cmp-close {
+    padding-top: 4.5rem;
+  }
+
+  .cmp-more {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .cmp-hub-head {
+    padding-top: 2.25rem;
+    padding-bottom: 2rem;
+  }
+
+  .cmp-hub-item {
+    padding: 1.6rem 1.4rem 1.2rem;
+  }
+}
+
+/* ---- One comparison. Each part is a heading on the left and what it says on
+   the right, with a hairline between parts. ---- */
+.cmp-guide .cmp-hero {
+  padding-top: 3.5rem;
+  padding-bottom: 4rem;
+}
+
+.cmp-part {
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.cmp-guide h2 {
+  text-wrap: balance;
+}
+
+/* The lists and the questions: the same size on every page. */
+.cmp-guide .cmp-part h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  line-height: 1.3;
+}
+
+.cmp-guide h2 span {
+  display: block;
+}
+
+.cmp-guide h2 span + span {
+  margin-top: 0.4em;
+}
+
+@media (min-width: 761px) {
+  .cmp-guide .cmp-story {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 3.5rem;
+  }
+}
+
+/* The small name over a big phrase. */
+.cmp .cmp-when {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cmp-guide .cmp-band h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+}
+
+.cmp-guide .cmp-close {
+  padding-top: 5rem;
+  padding-bottom: 6rem;
+}
+
+@media (max-width: 760px) {
+  .cmp-guide .cmp-hero {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .cmp-part {
+    padding: 2.5rem 0;
+  }
+
+  .cmp-guide .cmp-close {
+    padding-top: 3.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* ---- The points. Each is one line, and the detail opens when you tap the line. ---- */
+.cmp-points {
+  list-style: none;
+  margin: 0;
+}
+
+.cmp-points li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cmp-points li:last-child {
+  border-bottom: none;
+}
+
+.cmp-points summary {
+  position: relative;
+  display: block;
+  list-style: none;
+  padding: 1rem 2.25rem 1rem 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.cmp-points summary::-webkit-details-marker {
+  display: none;
+}
+
+/* a plus, drawn, that loses the upright when the line is open */
+.cmp-points summary::before,
+.cmp-points summary::after {
+  content: '';
+  position: absolute;
+  right: 0.25rem;
+  top: 1.72rem;
+  width: 0.8rem;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.cmp-points summary::after {
+  transform: rotate(90deg);
+}
+
+.cmp-points details[open] summary::after {
+  display: none;
+}
+
+.cmp-points summary:hover {
+  color: var(--color-accent-hover);
+}
+
+.cmp-points details p {
+  padding: 0 2.25rem 1.2rem 0;
+  margin-top: -0.35rem;
+  line-height: 1.6;
+}
+
+/* a link in an answer: dark, over an orange line, like the links in the text above */
+.cmp .cmp-points p > a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 149, 0, 0.7);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.cmp .cmp-points p > a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* The other app, and TopoKit */
+.cmp-short .cmp-flip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3rem;
+}
+
+.cmp-guide .cmp-flip h2 {
+  margin-top: 0.3rem;
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+  line-height: 1.15;
+}
+
+.cmp-flip > div:last-child h2 {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.cmp-flip > div > p:last-child {
+  margin-top: 0.6rem;
+}
+
+/* So much more: the heading over two columns of points */
+.cmp-guide .cmp-more h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.cmp-more > p {
+  margin-top: 0.9rem;
+  max-width: 34em;
+}
+
+.cmp-more > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+/* ---- The same job in both apps, one job to a slide. The slides are the front
+   page's white cards; you swipe, or tap a job's name. ---- */
+.cmp-jobs {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.cmp-guide .cmp-jobs h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.cmp-jobs h2 + p {
+  margin-top: 0.9rem;
+  max-width: 34em;
+}
+
+.cmp .cmp-tabs {
+  margin-top: 1.75rem;
+}
+
+.cmp .cmp-tabs a {
+  display: inline-block;
+  margin-right: 1.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-decoration: none;
+}
+
+.cmp .cmp-tabs a:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.cmp .cmp-tabs a[aria-current] {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent);
+}
+
+.cmp-track {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-top: 1.25rem;
+  container-type: inline-size;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cmp-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* The row is as wide as the slides, so Safari keeps the space after the last one. */
+.cmp-slides {
+  --full: 100vw;
+  --card: min(var(--full) - 4rem, var(--max-width) - 4rem);
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  padding: 0 calc((var(--full) - var(--card)) / 2);
+}
+
+@supports (width: 1cqw) {
+  .cmp-slides {
+    --full: 100cqw;
+  }
+}
+
+.cmp-slide {
+  width: var(--card);
+  scroll-snap-align: center;
+  background: var(--color-surface);
+  border-radius: 28px;
+  padding: 2.4rem 2.75rem 1.9rem;
+}
+
+.cmp-slide h3 {
+  font-family: var(--font-logo);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.cmp .cmp-why {
+  margin-top: 0.45rem;
+}
+
+/* One app's way through the job: a trail of numbered stops. Both apps' stops are
+   spaced the same, so the shorter way looks shorter. */
+.cmp-way {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin-top: 2rem;
+}
+
+.cmp .cmp-way-head {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  color: var(--color-text-light);
+}
+
+.cmp-way-head strong {
+  font-family: var(--font-logo);
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin-left: 0.6rem;
+}
+
+.cmp-way.us .cmp-way-head {
+  color: var(--color-text);
+}
+
+.cmp-way.us .cmp-way-head strong {
+  color: var(--color-accent);
+}
+
+.cmp-path {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  counter-reset: stop;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+
+.cmp-way.us .cmp-path {
+  grid-column: span var(--k);
+  grid-template-columns: repeat(var(--k), minmax(0, 1fr));
+}
+
+.cmp-path li {
+  counter-increment: stop;
+  position: relative;
+  padding: 3.9rem 0.9rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* the name of the place sits over the first stop there */
+.cmp-path span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cmp-path li::before {
+  content: counter(stop);
+  position: absolute;
+  left: 0;
+  top: 1.65rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--color-text-light);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.7rem;
+  text-align: center;
+}
+
+.cmp-path li::after {
+  content: '';
+  position: absolute;
+  left: 2.05rem;
+  right: 0.35rem;
+  top: 2.45rem;
+  border-top: 2px dashed rgba(35, 34, 31, 0.28);
+}
+
+.cmp-path li:last-child::after {
+  display: none;
+}
+
+.cmp-way.us li {
+  padding-top: 2.25rem;
+}
+
+.cmp-way.us li::before {
+  top: 0;
+  background: var(--color-accent);
+}
+
+.cmp-way.us li::after,
+.cmp-way.us li:last-child::after {
+  display: block;
+  top: 0.8rem;
+  border-top: 2px solid var(--color-accent);
+}
+
+.cmp .cmp-way-note {
+  grid-column: 1 / -1;
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+}
+
+.cmp .cmp-done {
+  margin-top: 0.7rem;
+  font-family: var(--font-logo);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: var(--color-accent);
+}
+
+.cmp .cmp-slide-src {
+  margin-top: 1.9rem;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+.cmp .cmp-slide-src a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 34, 31, 0.25);
+  text-underline-offset: 0.2em;
+}
+
+.cmp .cmp-jobs-after {
+  margin-top: 1.5rem;
+}
+
+/* ---- Which app is for whom ---- */
+.cmp-verdict > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3.5rem;
+  margin-top: 1.75rem;
+}
+
+.cmp .cmp-what {
+  margin: 0.35rem 0 1.1rem;
+  text-wrap: balance;
+}
+
+.cmp-verdict ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.cmp-verdict li {
+  margin-top: 0.4rem;
+}
+
+.cmp-verdict li::marker {
+  color: var(--color-accent);
+}
+
+/* A tablet: the two ways stand side by side, and each runs down the card. */
+@media (max-width: 940px) {
+  .cmp-slide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+    align-content: start;
+    padding: 2rem 2rem 1.6rem;
+  }
+
+  .cmp-slide h3,
+  .cmp-why,
+  .cmp-slide-src {
+    grid-column: 1 / -1;
+  }
+
+  .cmp-way,
+  .cmp-path {
+    display: block;
+  }
+
+  .cmp-way {
+    margin-top: 1.6rem;
+  }
+
+  .cmp-path li,
+  .cmp-way.us li {
+    padding: 0.15rem 0 0.75rem 2.35rem;
+    font-size: 0.95rem;
+  }
+
+  .cmp-path span {
+    position: static;
+    display: block;
+  }
+
+  .cmp-path li::before {
+    top: 0;
+  }
+
+  .cmp-path li::after,
+  .cmp-way.us li::after,
+  .cmp-way.us li:last-child::after {
+    left: 0.8rem;
+    right: auto;
+    top: 1.85rem;
+    bottom: 0.1rem;
+    border-top: none;
+    border-left: 2px dashed rgba(35, 34, 31, 0.28);
+  }
+
+  .cmp-way.us li::after,
+  .cmp-way.us li:last-child::after {
+    border-left: 2px solid var(--color-accent);
+  }
+
+  .cmp .cmp-done {
+    margin-top: 0.1rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .cmp-short .cmp-flip,
+  .cmp-more > div:last-child,
+  .cmp-verdict > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cmp-short .cmp-flip,
+  .cmp-verdict > div {
+    row-gap: 1.75rem;
+  }
+
+  .cmp-more .cmp-points:first-child li:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cmp-jobs {
+    padding: 2.75rem 0;
+  }
+
+  .cmp-slides {
+    --card: calc(var(--full) - 2.5rem);
+    gap: 0.6rem;
+  }
+
+  .cmp-slide {
+    display: block;
+    border-radius: 22px;
+    padding: 1.5rem 1.35rem 1.25rem;
+  }
+
+  .cmp-slide h3 {
+    font-size: 1.3rem;
+  }
+
+  .cmp-way {
+    margin-top: 1.25rem;
+  }
+
+  .cmp-way-head strong {
+    font-size: 1.4rem;
+  }
+
+  .cmp-path {
+    margin-top: 0.7rem;
+  }
+
+  .cmp-path li,
+  .cmp-way.us li {
+    padding: 0.05rem 0 0.55rem 2rem;
+    font-size: 0.9rem;
+  }
+
+  .cmp-path span {
+    display: inline;
+    white-space: normal;
+  }
+
+  .cmp-path span::after {
+    content: ': ';
+  }
+
+  .cmp-path li::before {
+    width: 1.4rem;
+    height: 1.4rem;
+    line-height: 1.4rem;
+    font-size: 0.75rem;
+  }
+
+  .cmp-path li::after,
+  .cmp-way.us li::after,
+  .cmp-way.us li:last-child::after {
+    left: 0.65rem;
+    top: 1.5rem;
+    bottom: 0.05rem;
+  }
+
+  .cmp .cmp-slide-src {
+    margin-top: 1.1rem;
+  }
+
+  .cmp .cmp-tabs a {
+    margin-right: 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .cmp-points summary {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .cmp-points summary::before,
+  .cmp-points summary::after {
+    top: 1.6rem;
+  }
+
+  /* The answers are a word or two, so the three columns fit a phone. */
+  .cmp-short .cmp-table th,
+  .cmp-short .cmp-table td {
+    padding: 0.75rem 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .cmp-short .cmp-table thead th {
+    font-size: 1rem;
+  }
+
+  .cmp-short .cmp-table thead td {
+    width: 36%;
+    padding: 0;
+  }
+
+  .cmp-short .cmp-table tbody th {
+    padding-left: 0;
+  }
+
+  .cmp-short .cmp-table td strong {
+    font-size: 0.88rem;
+  }
+
+  .cmp-short .cmp-table td span {
+    font-size: 0.8rem;
+  }
+
+  .cmp-short .cmp-table thead .us {
+    border-radius: 12px 12px 0 0;
+  }
+
+  .cmp-short .cmp-table tbody tr:last-child .us {
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+/* ---- Pictures. Each is cut to the shape it shows at. ---- */
+
+/* six lines, and a picture that changes with the line you open. The picture is inside its own line, so on a
+   phone it opens right under the words; on a wide screen it moves to the space beside the list. */
+.cmp-more.shots > div:last-child {
+  display: block;
+  position: relative;
+  min-height: 27rem;
+  padding-right: calc(54% + 3rem);
+}
+
+.cmp-more.shots img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 54%;
+  height: auto;
+}
+
+.cmp-way.us:has(.cmp-done-pic) > * {
+  grid-column: 1 / span var(--k);
+}
+
+.cmp-way.us:has(.cmp-done-pic) .cmp-way-head {
+  grid-row: 1;
+}
+
+.cmp-way.us:has(.cmp-done-pic) .cmp-path {
+  grid-row: 2;
+}
+
+.cmp-way.us:has(.cmp-done-pic) .cmp-done {
+  grid-row: 3;
+}
+
+.cmp-way.us > .cmp-done-pic.cmp-done-pic {
+  display: block;
+  grid-column: calc(var(--k) + 1) / -1;
+  grid-row: 1 / span 3;
+  width: 100%;
+  height: 12rem;
+  object-fit: cover;
+}
+
+.cmp-side-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+}
+
+/* The same thing in both apps. The two boxes are one height, so a near-empty one looks near-empty. */
+.cmp-pair {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.cmp-pair > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.cmp-pair > div > div {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  margin-top: 0.6rem;
+  background: rgb(233, 233, 234); /* the grey of the labels themselves */
+}
+
+.cmp-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cmp-pair > .cmp-pic-note.cmp-pic-note {
+  grid-column: 1 / -1;
+  max-width: none;
+}
+
+.cmp-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cmp .cmp-pic-note {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.cmp .cmp-photo + .cmp-pic-note {
+  margin-bottom: 1.5rem;
+}
+
+.cmp-way.us > .cmp-pic-note.cmp-pic-note {
+  grid-column: calc(var(--k) + 1) / -1;
+  grid-row: 4;
+}
+
+.cmp .cmp-credit {
+  padding-bottom: 2.5rem;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+.cmp .cmp-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+@media (max-width: 940px) {
+  .cmp-done-pic {
+    margin-top: 1rem;
+    height: 10rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .cmp-more.shots > div:last-child {
+    min-height: 0;
+    padding-right: 0;
+  }
+
+  .cmp-more.shots details img {
+    position: static;
+    display: block;
+    width: 100%;
+    margin-bottom: 1.1rem;
+  }
+
+  .cmp-more.shots .cmp-shot-base {
+    display: none;
+  }
+
+  .cmp-photo {
+    height: 14rem;
+    object-fit: cover;
+  }
+
+  .cmp-pair {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .cmp-pair > .cmp-pic-note.cmp-pic-note {
+    margin-top: -0.5rem;
+  }
+}
+
+/* ---- Top bar ----
+   The list beside the wordmark holds four links now (Maps, Blog, Release notes,
+   Support). Under 760px they no longer fit, so the list folds there instead of at
+   640px. Phones are unchanged: wordmark, Manual, the orange button. */
+@media (max-width: 760px) {
+  .nav-links,
+  .nav-right .nav-hide-sm {
+    display: none;
+  }
+
+  .nav-plain {
+    margin-right: 1.25rem;
+  }
+}
+
+/* ---- The phone menu ----
+   Under 760px the bar holds the wordmark, the orange button and a menu button.
+   The menu is a <details>, so it opens and closes with no script; the few lines
+   of script on each page only close it when you tap somewhere else. It drops
+   from the bar's bottom edge and sits inside the bar, so it needs no z-index of
+   its own. Manual moves into it, at the top. */
+.nav-menu {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .nav-plain,
+  .nav-right .nav-manual {
+    display: none;
+  }
+
+  .nav-inner .nav-cta {
+    margin-left: auto;
+  }
+
+  .nav-menu {
+    display: block;
+    margin-left: 0.6rem;
+  }
+
+  .nav-menu summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    padding: 17px 9px;
+    border-radius: 8px;
+  }
+
+  .nav-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* three bars: the middle one, and its two shadows */
+  .nav-menu summary i {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-text, #23221F);
+    box-shadow: 0 6px 0 var(--color-text, #23221F), 0 -6px 0 var(--color-text, #23221F);
+  }
+
+  .nav-menu[open] summary {
+    background: rgba(35, 34, 31, 0.08);
+  }
+
+  .nav-menu ul {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 1.25rem 0.9rem;
+    background: #F6F4EF;
+    border-bottom: 1px solid rgba(35, 34, 31, 0.1);
+    box-shadow: 0 22px 30px rgba(35, 34, 31, 0.14);
+  }
+
+  .nav-menu li + li {
+    border-top: 1px solid rgba(35, 34, 31, 0.08);
+  }
+
+  .nav-menu ul a,
+  .nav-right .nav-menu ul a {
+    display: block;
+    padding: 0.8rem 0.25rem;
+    text-decoration: none;
+    text-shadow: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #23221F;
+  }
+
+  .nav-menu ul a span {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #5D5B55;
+  }
+
+  /* The front page's bar is clear over the photograph until you scroll. */
+  .nav-right .nav-menu {
+    margin-left: -0.4rem;
+  }
+
+  .nav-right .nav-menu summary i {
+    background: #fff;
+    box-shadow: 0 6px 0 #fff, 0 -6px 0 #fff;
+  }
+
+  .nav.scrolled .nav-right .nav-menu summary i,
+  .nav-right .nav-menu[open] summary i {
+    background: #23221F;
+    box-shadow: 0 6px 0 #23221F, 0 -6px 0 #23221F;
+  }
+
+  .nav-right .nav-menu[open] summary {
+    background: rgba(246, 244, 239, 0.92);
+  }
+}

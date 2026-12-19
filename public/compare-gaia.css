@@ -1,0 +1,664 @@
+/* Gaia GPS, a page of its own: one track, the one to a secret fishing spot, runs through the pictures.
+   The carousel, the table, the two lists, the questions, and the App Store panel are compare.css's. */
+.ga h2,
+.cmp-guide.ga .cmp-jobs h2 {
+  font-size: clamp(1.65rem, 3.3vw, 2.35rem);
+  line-height: 1.22;
+}
+
+/* What Gaia GPS does and what TopoKit does, a line each */
+.ga h2 em {
+  display: block;
+}
+
+.ga h2 span + em,
+.ga h2 em + span {
+  margin-top: 0.3em;
+}
+
+.ga h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ga h2 + p {
+  max-width: 42em;
+  margin-top: 1rem;
+}
+
+.ga .cmp-src {
+  white-space: normal;
+}
+
+.ga-part {
+  padding: 4.75rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.ga-white {
+  background: var(--color-surface);
+  padding: 5rem 0;
+}
+
+.ga-white + .cmp-wrap > .ga-part:first-child {
+  border-top: none;
+}
+
+/* ---- An iPhone: the screen sits in the frame's opening, and the frame, later in the page, paints over it.
+   The opening is half of a 1206 x 2622 screen. Only at that size does the Dynamic Island in a screenshot
+   hide behind the one in the frame, so the screen is one pixel bigger all round, and no more. ---- */
+.ga-phone {
+  position: relative;
+  width: 100%;
+  max-width: 17rem;
+}
+
+.ga-phone > img:first-child,
+.ga-live > svg {
+  position: absolute;
+  left: 3.746%;
+  top: 1.601%;
+  width: 92.508%;
+  height: 97.07%;
+  border-radius: 13.22% / 6.08%;
+}
+
+.ga-phone > img:first-child {
+  object-fit: cover;
+  background: #000;
+  box-shadow: 0 0 0 2px #000; /* under the frame, so no light line shows between the screen and the frame */
+}
+
+.ga-phone > img:last-child {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Top: the phone stands behind the edge of the page's first part ---- */
+.ga-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22.5rem;
+  column-gap: 4rem;
+  align-items: center;
+  padding-top: 3rem;
+}
+
+.ga-hero h1 {
+  font-size: clamp(2.1rem, 4.3vw, 3.2rem);
+}
+
+.ga-hero .maps-page .map-get {
+  margin: 1.75rem 0 0;
+}
+
+.ga-hero .maps-page .promo-words {
+  white-space: normal;
+}
+
+.ga-hero .maps-page .store-btn {
+  flex-shrink: 0;
+}
+
+.ga-hero .maps-page .promo-words em {
+  white-space: nowrap;
+}
+
+.ga-hero-phone {
+  height: 37.1rem; /* the edge falls between two rows of numbers on the card, at 1.65 times the width */
+  overflow: hidden;
+}
+
+.ga-hero-phone .ga-phone {
+  max-width: none;
+}
+
+/* ---- Who can see the track: one paragraph, one table ---- */
+.ga-who > h2 + p {
+  max-width: 48rem;
+  font-size: 1.3rem;
+  line-height: 1.55;
+  text-wrap: balance;
+  color: var(--color-text);
+}
+
+.ga-see {
+  width: 100%;
+  margin-top: 2rem;
+  border-collapse: separate; /* round corners need the cells apart */
+  border-spacing: 0;
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+.ga-see th,
+.ga-see td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 600;
+}
+
+.ga-see tbody th {
+  font-weight: 400;
+}
+
+.ga-see thead th + th,
+.ga-see td {
+  width: 23%;
+  padding-left: 1.75rem;
+}
+
+.ga-see td {
+  font-family: var(--font-logo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ga-see tr > :last-child {
+  background: rgba(255, 149, 0, 0.12);
+}
+
+.ga-see td:last-child {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.ga-see thead th:last-child {
+  border-radius: 1rem 1rem 0 0;
+}
+
+.ga-see tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.ga-see tbody tr:last-child > :last-child {
+  border-radius: 0 0 1rem 1rem;
+}
+
+.ga-see + p,
+.ga-two + p {
+  margin-top: 1rem;
+}
+
+/* ---- The same thing in both apps: a few big words each, then the details ---- */
+.ga-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4rem;
+  margin-top: 2.25rem;
+}
+
+.ga-who > .ga-two {
+  margin-top: 3rem;
+}
+
+.ga .ga-two .cmp-when {
+  font-size: 1.05rem; /* one line each on a tablet, so the big words stay level */
+}
+
+.ga .ga-big.ga-big {
+  margin-top: 0.35rem;
+  color: var(--color-text);
+  font-family: var(--font-logo);
+  font-size: clamp(1.8rem, 4vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.ga .us > .ga-big.ga-big {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.ga-big + p {
+  margin-top: 0.75rem;
+}
+
+/* ---- The four steps ---- */
+.ga-how ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2.25rem;
+  margin-top: 2.75rem;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* The words are different lengths, and the iPhones still stand on one line. */
+.ga-how li {
+  display: flex;
+  flex-direction: column;
+}
+
+.ga-how li > div:first-child {
+  padding-bottom: 1.75rem;
+}
+
+.ga-how li > .ga-phone {
+  margin-top: auto;
+}
+
+.ga-how h3 {
+  counter-increment: step;
+}
+
+.ga-how h3::before {
+  content: counter(step) '. ';
+  color: var(--color-accent);
+}
+
+.ga-how li p {
+  margin-top: 0.35rem;
+}
+
+/* ---- His reason ---- */
+.ga-story {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  column-gap: 2.25rem;
+  align-items: center;
+  margin-top: 4rem;
+}
+
+.ga-story img {
+  border-radius: 14px; /* as on the front page */
+  display: block;
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+}
+
+.ga-story blockquote {
+  align-self: end;
+  font-family: var(--font-logo);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.ga-story figcaption {
+  align-self: start;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* ---- With no cell service: the picture changes with the line you open ---- */
+.ga-login {
+  position: relative;
+  min-height: 47rem;
+  padding-right: 24rem;
+}
+
+.ga-login .ga-lead {
+  margin: 2rem 0 0.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ga-login .ga-phone {
+  position: absolute;
+  top: 4.75rem;
+  right: 0;
+  width: 18rem;
+  max-width: none;
+}
+
+.ga-login .ga-phone > img:first-child {
+  margin: 0;
+}
+
+/* the iPhone that works: the trails lie over the app's screen, and under the frame */
+.ga-live > svg {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  touch-action: manipulation;
+}
+
+.ga-live > svg:focus {
+  outline: none;
+}
+
+.ga-live > svg:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 12px;
+}
+
+.ga-live > img:last-child {
+  pointer-events: none;
+}
+
+.ga-live path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ga-lit {
+  stroke: #ff9230;
+  stroke-width: 5.4;
+}
+
+.ga-trail {
+  stroke: transparent;
+  stroke-width: 56; /* wide enough for a finger: the nearest trail wins */
+  pointer-events: stroke;
+  touch-action: manipulation; /* two quick taps don't zoom the page */
+  cursor: pointer;
+}
+
+.ga-live text {
+  fill: #98989f;
+}
+
+.ga-live tspan:first-child {
+  font-size: 13px;
+}
+
+.ga-live .ga-name {
+  font-size: 17px;
+  font-weight: 600;
+  fill: #fff;
+}
+
+.ga-live .ga-num {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 600;
+  fill: #fff;
+}
+
+/* ---- The jobs: what you get, on an iPhone that stands behind the edge of the card. The part that shows
+   is always the same, down to just under the location marker. ---- */
+.ga .cmp-slide {
+  position: relative;
+  scroll-margin-top: 7rem; /* a link straight to a slide stops below the top bar */
+}
+
+.ga .cmp-way.us {
+  align-content: start;
+  min-height: 17.5rem;
+}
+
+.ga .cmp-slide-src {
+  max-width: calc(100% - 21rem);
+}
+
+.ga-rise {
+  position: absolute;
+  right: 2.75rem;
+  bottom: 0;
+  width: 20rem;
+  height: 22.5rem;
+  overflow: hidden;
+}
+
+.ga-rise .ga-phone {
+  max-width: none;
+}
+
+.ga-rise .ga-phone > img:first-child {
+  height: auto;
+}
+
+@media (max-width: 940px) {
+  .ga .cmp-way.us {
+    min-height: 0;
+    padding-bottom: 14.5rem;
+  }
+
+  .ga .cmp-slide-src {
+    grid-column: 1;
+    max-width: none;
+  }
+
+  .ga-rise {
+    right: calc(25% - 7.125rem); /* the middle of the second column */
+    width: 15rem;
+    height: 18.35rem;
+  }
+}
+
+.ga .cmp-jobs-after a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 149, 0, 0.7);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* ---- The Mac: the names look like the carousel's, and each one changes the screen ---- */
+.ga-screens {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.ga-screens input {
+  position: absolute;
+  opacity: 0;
+}
+
+.ga-screens label {
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+  font-weight: 600;
+  color: var(--color-text-light);
+  cursor: pointer;
+}
+
+.ga-screens label:hover,
+.ga-screens input:checked + label {
+  color: var(--color-text);
+}
+
+.ga-screens input:checked + label {
+  border-bottom-color: var(--color-accent);
+}
+
+.ga-screens input:focus-visible + label {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.ga-screens figure {
+  display: none;
+  flex: 0 0 100%;
+  margin-top: 2rem;
+}
+
+#mac-1:checked ~ figure:nth-of-type(1),
+#mac-2:checked ~ figure:nth-of-type(2),
+#mac-3:checked ~ figure:nth-of-type(3) {
+  display: block;
+}
+
+.ga-mac img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* as under the pictures on the Avenza Maps page */
+.ga-mac .cmp-pic-note {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* ---- The table lists every file format, so those rows sit closer together ---- */
+.ga .cmp-table th,
+.ga .cmp-table td {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.ga .cmp-table .cmp-group th {
+  padding-top: 2.1rem;
+}
+
+/* ---- Tablets and phones ---- */
+@media (max-width: 960px) {
+  .ga-hero {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    column-gap: 2.5rem;
+  }
+
+  .ga-hero-phone {
+    height: 29.7rem;
+  }
+
+  .ga-login {
+    min-height: 42.8rem;
+    padding-right: 18.5rem;
+  }
+
+  .ga-login .ga-phone {
+    width: 16rem;
+  }
+
+  /* the four steps go past the edge of the window, and swipe */
+  .ga-how ol {
+    display: flex;
+    column-gap: 1.75rem;
+    margin-left: -2rem;
+    margin-right: -2rem;
+    padding: 0 2rem 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 2rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ga-how li {
+    flex: 0 0 14.5rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always; /* one step to a flick */
+  }
+}
+
+@media (max-width: 760px) {
+  .ga-part,
+  .ga-white {
+    padding: 3.25rem 0;
+  }
+
+  .ga-hero {
+    display: block;
+    padding-top: 2rem;
+  }
+
+  .ga-hero-phone {
+    width: 15.5rem;
+    height: 24rem;
+    margin: 2.5rem auto 0;
+  }
+
+  .ga-who > h2 + p {
+    font-size: 1.15rem;
+  }
+
+  .ga-see {
+    font-size: 0.95rem;
+  }
+
+  .ga-see th,
+  .ga-see td {
+    padding: 0.75rem 0;
+  }
+
+  .ga-see thead th {
+    font-size: 0.85rem;
+  }
+
+  .ga-see thead th + th,
+  .ga-see td {
+    width: 4.6rem;
+    padding-left: 0.55rem;
+  }
+
+  .ga-see td {
+    font-size: 1.3rem;
+  }
+
+  .ga-two {
+    display: block;
+  }
+
+  .ga-two > div + div {
+    margin-top: 2.25rem;
+  }
+
+  .ga-how ol {
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    scroll-padding-left: 1.25rem;
+  }
+
+  .ga-story {
+    display: block;
+    margin-top: 2.75rem;
+  }
+
+  .ga-story img {
+    width: 6rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .ga-login {
+    min-height: 0;
+    padding-right: 0;
+  }
+
+  .ga-login .ga-base {
+    display: none;
+  }
+
+  .ga-login .ga-phone {
+    position: relative;
+    top: 0;
+    width: 13rem;
+    margin: 0 auto 1.75rem;
+  }
+
+  .ga-login .ga-live {
+    width: 17.5rem; /* room to tap a trail with a finger */
+  }
+
+  .ga .cmp-slide {
+    padding-bottom: 19.5rem;
+  }
+
+  .ga .cmp-way.us {
+    padding-bottom: 0;
+  }
+
+  .ga-rise {
+    right: 50%;
+    margin-right: -7.5rem;
+  }
+
+  .ga-screens {
+    column-gap: 1rem;
+  }
+
+  .ga-screens label {
+    font-size: 0.95rem;
+  }
+
+  .ga-screens figure {
+    margin-top: 1.5rem;
+  }
+
+}
+

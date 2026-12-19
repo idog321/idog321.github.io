@@ -1,0 +1,733 @@
+/* Avenza Maps, a page of its own: what happened, where the maps are now, and how to open them.
+   The table, the notes on each app, the questions, and the App Store panel are compare.css's. */
+.av h2 {
+  font-size: clamp(1.65rem, 3.3vw, 2.35rem);
+  line-height: 1.2;
+}
+
+.av p {
+  line-height: 1.6;
+}
+
+.av-top {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.av-part {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.av-intro {
+  max-width: 40em;
+  margin-top: 0.9rem;
+}
+
+/* ---- What happened: a short paragraph, and a table with TopoKit lit in the last row ---- */
+.cmp .av-lead {
+  max-width: 38em;
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  text-wrap: pretty;
+  color: var(--color-text);
+}
+
+/* as wide as the page plus the padding of the cells, so the words line up with the heading */
+.av-limits {
+  width: calc(100% + 2.5rem);
+  margin: 2.25rem -1.25rem 0;
+  border-spacing: 0;
+}
+
+.av-limits th,
+.av-limits td {
+  padding: 1.1rem 1.25rem;
+  border-top: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.av-limits thead th {
+  padding-top: 0;
+  padding-bottom: 0.8rem;
+  border-top: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.av-limits tbody th {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* how many maps */
+.av-limits td:nth-child(2) {
+  font-family: var(--font-logo);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.av-limits thead th {
+  width: 32%;
+}
+
+.av-limits thead th:last-child {
+  width: 36%;
+}
+
+.av-limits .us > * {
+  padding-top: 1.35rem;
+  padding-bottom: 1.35rem;
+  border-top: none;
+  background: rgba(255, 149, 0, 0.12);
+  color: var(--color-text);
+}
+
+.av-limits .us th {
+  border-radius: 16px 0 0 16px;
+  font-size: 1.25rem;
+}
+
+.av-limits .us td:nth-child(2) {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.av-limits .us td:last-child {
+  border-radius: 0 16px 16px 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.av .av-limits-src {
+  margin-top: 0.9rem;
+}
+
+.av .cmp-src {
+  white-space: normal;
+}
+
+#move,
+#side-by-side,
+#maps,
+#open {
+  scroll-margin-top: 2rem;
+}
+
+.cmp .av-intro a,
+.cmp .av-links a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 149, 0, 0.7);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.cmp .av-intro a:hover,
+.cmp .av-links a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ---- How to open one: three iPhones on white ---- */
+.av-how {
+  background: var(--color-surface);
+  padding: 5rem 0;
+}
+
+.av-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 2rem;
+  margin-top: 1rem;
+}
+
+.av-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 3rem;
+  margin: 2.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* The words are different lengths, and the iPhones still stand on one line. */
+.av-steps li {
+  display: flex;
+  flex-direction: column;
+}
+
+.av-steps h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  counter-increment: step;
+}
+
+.av-steps h3::before {
+  content: counter(step) '. ';
+  color: var(--color-accent);
+}
+
+.av-steps p {
+  margin-top: 0.4rem;
+}
+
+.av-fade {
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.av-fade input {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: 1.75rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* The screen sits in the frame's opening (the same numbers as the Juan de Fuca page), and the frame,
+   later in the page, paints over it. */
+.av-phone {
+  position: relative;
+  width: 100%;
+  max-width: 17rem;
+  margin-top: auto;
+}
+
+.av-steps li > div:first-child {
+  padding-bottom: 1.75rem;
+}
+
+.av-phone > .av-screen {
+  position: absolute;
+  left: 2.599%;
+  top: 1.033%;
+  width: 94.801%;
+  height: 97.934%;
+  object-fit: cover;
+  border-radius: 16.29% / 7.61%;
+  background: #000;
+}
+
+.av-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* step 1: the line to tap in TopoKit's menu */
+.av-steps li:first-child .av-phone::after {
+  content: '';
+  position: absolute;
+  left: 38.5%;
+  top: 18.5%;
+  width: 56%;
+  height: 7.2%;
+  box-sizing: border-box;
+  border: 2px solid var(--color-accent);
+  border-radius: 10px;
+}
+
+/* ---- One project on both ---- */
+.av-desk {
+  border-top: none;
+}
+
+.av-desk > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.637fr) minmax(0, 0.4827fr);
+  column-gap: 2.5rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.av-desk img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.av-desk figcaption strong {
+  display: block;
+  color: var(--color-text);
+}
+
+/* ---- In Avenza Maps: what the other app does for the job on show ---- */
+.av .av-theirs {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.95rem;
+}
+
+.av-theirs strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ---- The layers: the boxes turn each one on and off, and so do the rows in TopoKit's list ---- */
+.av-layers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 5rem;
+  border-top: none;
+}
+
+.av-layers .av-phone {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: start;
+  max-width: none;
+  margin: 0;
+}
+
+.av-layers .av-phone > .av-screen {
+  background: none;
+  transition: opacity 0.35s;
+}
+
+.av-layers .av-phone label {
+  position: absolute;
+  left: 4%;
+  width: 92%;
+  height: 5.6%;
+  cursor: pointer;
+}
+
+.av-row-trail {
+  top: 62.9%;
+}
+
+.av-row-pdf {
+  top: 69.8%;
+}
+
+.av-row-chart {
+  top: 76.6%;
+}
+
+.av-row-offline {
+  top: 82.8%;
+}
+
+.av-layers fieldset {
+  min-width: 0;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  border: none;
+}
+
+.av-layers legend {
+  padding: 0 0 0.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.av-layers fieldset label {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--color-border);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.av-layers label strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.av-layers input {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0.15rem 0 0;
+  border: 2px solid rgba(35, 34, 31, 0.35);
+  border-radius: 6px;
+  background: #fff center / 1rem no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.av-layers input:checked {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2L13 4.8'/%3E%3C/svg%3E");
+}
+
+.av-desk figcaption {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* ---- Where the maps are: a strip of real ones, then the first maps for the place you pick ---- */
+.av-lots {
+  background: var(--color-surface);
+  padding: 4.5rem 0;
+}
+
+/* Two copies of the row, side by side: when the first has gone by, the second stands where the first began. */
+.av-strip {
+  display: flex;
+  overflow: hidden;
+  margin-top: 2.25rem;
+}
+
+.av-strip ul {
+  display: flex;
+  flex: none;
+  list-style: none;
+  animation: av-drift 100s linear infinite;
+}
+
+.av-strip li {
+  flex: none;
+  width: 16.6667vw;
+}
+
+.av-strip:hover ul,
+.av-strip:focus-within ul {
+  animation-play-state: paused;
+}
+
+@keyframes av-drift {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-strip {
+    overflow-x: auto;
+  }
+
+  .av-strip ul {
+    animation: none;
+  }
+
+  .av-strip ul + ul {
+    display: none;
+  }
+}
+
+.av-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cmp .av-strip a {
+  display: block;
+  text-decoration: none;
+}
+
+.cmp .av-strip a:hover span {
+  color: var(--color-text);
+}
+
+.av-strip span {
+  display: block;
+  padding: 0.6rem 0.5rem 0 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.av-find {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 4rem;
+  row-gap: 1.25rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.av-find label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.av-find select {
+  display: block;
+  width: 100%;
+  height: 2.85rem;
+  margin-top: 0.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(35, 34, 31, 0.25);
+  border-radius: 10px;
+  background: var(--color-surface);
+  font: inherit;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.av-rows {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  list-style: none;
+}
+
+.av-rows li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--color-border);
+  line-height: 1.45;
+}
+
+.av-rows li:first-child {
+  padding-top: 0;
+}
+
+.cmp .av-rows a {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cmp .av-rows a:hover {
+  color: var(--color-accent-hover);
+}
+
+.av-rows span {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.cmp .av-go {
+  justify-self: start;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.cmp .av-go:hover {
+  background: var(--color-accent-hover);
+}
+
+/* ---- The table: what each file format is, and shorter rows, since there are twelve ---- */
+.av .cmp-table tbody th span {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* the app names again at every heading, because the top of the table is long gone on a phone */
+.av .cmp-group td {
+  vertical-align: bottom;
+}
+
+.av .cmp-group td::after {
+  content: 'Avenza Maps';
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.av .cmp-group .us::after {
+  content: 'TopoKit';
+}
+
+.av .cmp-group ~ .cmp-group ~ tr > * {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.av .cmp-group ~ .cmp-group ~ tr td > * {
+  display: inline;
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 1000px) {
+  .av-layers {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: 3rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .av-top {
+    max-width: 30rem;
+    margin-top: 2.5rem;
+  }
+
+}
+
+@media (max-width: 760px) {
+  .av-part {
+    padding: 3rem 0;
+  }
+
+  .cmp .av-lead {
+    font-size: 1.1rem;
+  }
+
+  .av-limits {
+    width: calc(100% + 1.2rem);
+    margin: 1.5rem -0.6rem 0;
+  }
+
+  .av-limits th,
+  .av-limits td {
+    padding: 0.85rem 0.35rem;
+    font-size: 0.84rem;
+  }
+
+  .av-limits th:first-child {
+    padding-left: 0.6rem;
+  }
+
+  .av-limits thead th {
+    width: 31%;
+  }
+
+  .av-limits thead th:nth-child(2) {
+    width: 28%;
+  }
+
+  .av-limits thead th:last-child {
+    width: 41%;
+  }
+
+  .av-limits tbody th {
+    font-size: 0.92rem;
+  }
+
+  .av-limits td:nth-child(2) {
+    font-size: 1.35rem;
+  }
+
+  .av-limits .us > * {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .av-limits .us th {
+    font-size: 1rem;
+  }
+
+  .av-how {
+    padding: 3rem 0;
+  }
+
+  .av-steps {
+    display: block;
+    margin-top: 2rem;
+  }
+
+  .av-steps li + li {
+    margin-top: 3rem;
+  }
+
+  .av-phone {
+    max-width: 13rem;
+    margin: 0 auto;
+  }
+
+  .av-fade input {
+    max-width: none;
+  }
+
+  /* the map, right above the boxes, so you see a layer come and go when you tap a box */
+  .av-layers {
+    display: block;
+  }
+
+  .av-layers .av-phone {
+    height: 15.6rem;
+    max-width: 16rem;
+    margin: 1.75rem auto 0;
+    overflow: hidden;
+  }
+
+  .av-layers .av-phone > .av-screen {
+    top: 0.34rem;
+    height: 32.46rem;
+  }
+
+  .av-layers .av-phone label {
+    display: none;
+  }
+
+  .av-layers fieldset {
+    margin-top: 0;
+  }
+
+  .av-layers legend {
+    width: 100%;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .av-layers fieldset label {
+    gap: 0.85rem;
+    padding: 0.75rem 0;
+    font-size: 0.95rem;
+  }
+
+  .av-strip li {
+    width: 50vw;
+  }
+
+  .av-lots {
+    padding: 3rem 0;
+  }
+
+  .av-find {
+    display: block;
+    margin-top: 2rem;
+  }
+
+  .av-rows {
+    margin: 1.5rem 0;
+  }
+
+  .cmp .av-go {
+    display: inline-block;
+  }
+
+  .av .cmp-group ~ .cmp-group ~ tr td > * {
+    display: block;
+    margin-right: 0;
+  }
+
+  .av-desk > div {
+    display: block;
+  }
+
+  .av-desk figure + figure {
+    margin-top: 2.5rem;
+  }
+
+  .av-desk figure + figure img {
+    width: 13rem;
+    margin: 0 auto;
+  }
+}
