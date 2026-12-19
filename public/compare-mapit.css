@@ -701,3 +701,17 @@
     justify-self: center;
   }
 }
+
+/* the narrowest iPhones: the price table fits the column */
+@media (max-width: 359px) {
+  .mg-cost th,
+  .mg-cost td {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+    font-size: 0.85rem;
+  }
+
+  .mg-cost tbody td:nth-child(2) {
+    font-size: 0.95rem;
+  }
+}
