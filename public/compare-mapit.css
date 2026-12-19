@@ -1,0 +1,703 @@
+/* Mapit GIS, a page of its own: a line across an iPhone takes the trees off a hillside, and one mapping job follows.
+   The table, the two lists, the questions, and the App Store panel are compare.css's. */
+.mg h2 {
+  font-size: clamp(1.65rem, 3.3vw, 2.35rem);
+  line-height: 1.2;
+}
+
+.mg p {
+  line-height: 1.6;
+}
+
+.mg img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mg figure {
+  margin: 0;
+}
+
+/* a map has soft corners, like the iPhones and the table */
+.mg-marks > img {
+  border-radius: 16px;
+}
+
+/* a jump link stops clear of the bar */
+.mg [id] {
+  scroll-margin-top: 1.5rem;
+}
+
+.mg h2 + p {
+  margin-top: 0.9rem;
+}
+
+.mg-two p + p {
+  margin-top: 0.9rem;
+}
+
+.mg .cmp-src {
+  white-space: normal;
+}
+
+/* An iPhone: the screenshot lies behind the frame, and fills the hole exactly. A bigger screenshot shows a second
+   Dynamic Island. */
+.mg-phone {
+  position: relative;
+}
+
+.mg-phone img:not(:last-child) {
+  position: absolute;
+  left: 3.746%;
+  top: 1.601%;
+  width: 92.508%;
+  height: 97.07%;
+  object-fit: cover;
+  border-radius: 13.22% / 6.08%;
+  background: #000;
+  box-shadow: 0 0 0 2px #000; /* under the frame, so no light shows between the two */
+}
+
+.mg-phone img:last-child {
+  position: relative;
+}
+
+/* What the same job is like in Mapit GIS */
+.mg .mg-theirs {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.95rem;
+}
+
+.mg-theirs b {
+  color: var(--color-text);
+}
+
+/* ---- The top: a big iPhone that stands on the lower edge. The LiDAR lies over the satellite map, cut off at the line. ---- */
+.mg .mg-hero {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  column-gap: 3rem;
+  padding-bottom: 0;
+}
+
+.mg-hero > div {
+  padding-bottom: 3.5rem;
+}
+
+.mg-drag {
+  --at: 0.5;
+  --knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='21' fill='%23FF9500'/%3E%3Cpath d='M16 15l-7 7 7 7M28 15l7 7-7 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 44px 44px no-repeat;
+}
+
+.mg-drag figcaption {
+  margin-bottom: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-text-muted);
+}
+
+.mg-drag b {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+/* as much of the iPhone as shows */
+.mg-drag > div {
+  position: relative;
+  height: 35rem;
+  overflow: hidden;
+}
+
+.mg .mg-drag img:nth-child(2) {
+  box-shadow: none;
+  -webkit-clip-path: inset(0 0 0 calc(22px + (100% - 44px) * var(--at)));
+  clip-path: inset(0 0 0 calc(22px + (100% - 44px) * var(--at)));
+}
+
+/* the line, under the frame */
+.mg-drag i {
+  position: absolute;
+  left: calc(3.746% + 20px + (92.508% - 44px) * var(--at));
+  top: 1.601%;
+  width: 4px;
+  height: 97.07%;
+  background: #FF9500;
+}
+
+/* the slider lies over the screen, and the knob is the slider's thumb: 44 pixels wide, so that a finger can hold the
+   knob, and no taller, or a thumb that lands on the line can't scroll the page */
+.mg-drag input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  position: absolute;
+  left: 3.746%;
+  top: 0;
+  width: 92.508%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.mg-drag input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none; /* an iPhone puts a shadow on the knob */
+  background: var(--knob);
+}
+
+.mg-drag input::-moz-range-track {
+  background: none;
+}
+
+.mg-drag input::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--knob);
+}
+
+/* ---- The price: the answer on the left, the table on the right ---- */
+.mg-cost {
+  background: var(--color-surface);
+  padding: 4.5rem 0 4rem;
+}
+
+.mg-cost .cmp-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  column-gap: 3.5rem;
+  align-items: start;
+}
+
+.mg-cost thead th:nth-child(2) {
+  width: 41%;
+}
+
+.mg-cost table {
+  width: 100%;
+  border-spacing: 0;
+}
+
+.mg-cost th,
+.mg-cost td {
+  padding: 1.05rem 1.1rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  line-height: 1.35;
+}
+
+.mg-cost thead th {
+  padding-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mg-cost tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mg-cost tbody td:nth-child(2) {
+  font-family: var(--font-logo);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.mg-cost tbody tr:last-child > * {
+  border-bottom: 0;
+  background: rgba(255, 149, 0, 0.12);
+}
+
+.mg-cost tbody tr:last-child td {
+  font-weight: 600;
+}
+
+.mg-cost tbody tr:last-child td:nth-child(2) {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.mg-cost tbody tr:last-child > :first-child {
+  border-radius: 16px 0 0 16px;
+}
+
+.mg-cost tbody tr:last-child > :last-child {
+  border-radius: 0 16px 16px 0;
+}
+
+.mg-cost table ~ p {
+  margin-top: 0.9rem;
+  padding-left: 1.1rem;
+}
+
+/* Links in the text have an orange line under the words, the way they do on the Avenza Maps page. */
+.mg .mg-lidar p > a,
+.mg .mg-trace p > a,
+.mg .mg-pdf p > a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 149, 0, 0.7);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.mg .mg-lidar p > a:hover,
+.mg .mg-trace p > a:hover,
+.mg .mg-pdf p > a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+/* ---- Build the offline map ---- */
+.mg-build {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 2.75rem;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.mg-build h2 {
+  grid-column: 1 / -1;
+  max-width: 18em;
+  margin-bottom: 1.5rem;
+}
+
+/* the phones come after the three steps, and stand beside all the text when there is room */
+@media (min-width: 901px) {
+  .mg-build {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .mg-build .mg-phone {
+    grid-area: 2 / 2 / span 2;
+    align-self: center;
+  }
+
+  .mg-build .mg-phone + .mg-phone {
+    grid-column: 3;
+  }
+}
+
+.mg .mg-build .mg-theirs {
+  align-self: start;
+  margin-top: 2rem;
+}
+
+.mg-steps + p {
+  margin-top: 1rem;
+}
+
+.mg-steps {
+  list-style: none;
+  counter-reset: n;
+  margin-top: 1.25rem;
+}
+
+.mg-steps li {
+  counter-increment: n;
+  position: relative;
+  padding: 0.2rem 0 0.2rem 1.5rem;
+  line-height: 1.45;
+}
+
+.mg-steps li::before {
+  content: counter(n) '.';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* ---- The LiDAR, on charcoal ---- */
+.mg-lidar {
+  background: #1A1B1D;
+  padding: 5.5rem 0;
+}
+
+.mg-lidar .cmp-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  column-gap: 3.5rem;
+  align-items: start;
+}
+
+.mg .mg-lidar h2,
+.mg .mg-lidar b,
+.mg .mg-lidar p > a {
+  color: #fff;
+}
+
+.mg .mg-lidar p,
+.mg .mg-lidar .cmp-src,
+.mg .mg-lidar .cmp-src a {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.mg .mg-lidar .cmp-src a {
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+}
+
+.mg .mg-lidar h2 + p {
+  margin-top: 0.4rem;
+}
+
+.mg-lidar ol {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 17rem));
+  column-gap: 2rem;
+  justify-content: space-between;
+  list-style: none;
+  counter-reset: n;
+  margin-top: 3rem;
+}
+
+.mg-lidar li {
+  counter-increment: n;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mg .mg-lidar li p {
+  margin-bottom: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.mg-lidar li p::before {
+  content: counter(n) '. ';
+  color: var(--color-accent);
+}
+
+.mg .mg-lidar .mg-theirs {
+  grid-column: 1 / -1;
+  margin-top: 2.25rem;
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ---- The traced road: one map, with the answers beside what they measure ---- */
+.mg-trace {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.mg-trace > p {
+  max-width: 40em;
+}
+
+.mg-marks {
+  position: relative;
+}
+
+.mg-marks > img {
+  width: 62%;
+}
+
+.mg-marks svg,
+.mg-zoom svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mg-marks path,
+.mg-zoom path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.mg-marks ul {
+  list-style: none;
+}
+
+.mg-marks li {
+  position: absolute;
+  left: 65.5%;
+  right: 0;
+  margin-top: -0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.mg-marks b {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--color-text);
+}
+
+.mg-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3.5rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+/* two paragraphs side by side */
+.mg .mg-two > p {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* what is drawn on the map, and you on the line */
+.mg-walk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15.5rem;
+  column-gap: 2.5rem;
+  align-items: center;
+  margin-top: 2.25rem;
+}
+
+/* ---- The GeoPDF: the whole screen, with a box around the piece that is zoomed in beside it, and two lines from the
+   box to the close-up ---- */
+.mg-pdf {
+  padding-bottom: 6rem;
+}
+
+.mg-pdf h2 {
+  max-width: 18em;
+}
+
+.mg-zoom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  column-gap: 3.5rem;
+  align-items: center;
+  margin-top: 2.25rem;
+}
+
+.mg-zoom figure {
+  position: relative;
+  display: grid;
+  grid-template-columns: 37% 53%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* corners that keep their shape at every size, so that the two lines always end where the corner starts */
+.mg-zoom figure > img {
+  border-radius: 4.5% / 5.1%;
+}
+
+.mg-zoom .mg-phone::after {
+  content: '';
+  position: absolute;
+  left: 21.8%;
+  top: 52.96%;
+  width: 62.1%;
+  height: 26.57%;
+  box-sizing: border-box;
+  border: 3px solid var(--color-accent);
+}
+
+/* ---- Home again ---- */
+.mg-home {
+  background: var(--color-surface);
+  padding: 6rem 0;
+}
+
+.mg-home h2 {
+  max-width: 18em;
+}
+
+.mg-mac {
+  margin-top: 2.25rem;
+}
+
+.mg .mg-cap {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.mg-trace pre {
+  margin: 1rem 0;
+  font: 0.92rem/1.7 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--color-text-muted);
+  white-space: pre-wrap;
+}
+
+.mg-trace pre b {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* ---- The table has a row for every file format, so the rows sit closer ---- */
+.mg .cmp-table tbody th,
+.mg .cmp-table tbody td {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.mg .cmp-table .cmp-group th {
+  padding-top: 1.9rem;
+}
+
+/* beside an iPhone, the map gets too narrow for lines: the notes go under the map, two by two */
+@media (max-width: 1000px) {
+  .mg-marks > img {
+    width: 100%;
+  }
+
+  .mg-trace .mg-marks svg {
+    display: none;
+  }
+
+  .mg-trace .mg-marks ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .mg-trace .mg-marks li {
+    position: static;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .mg-hero > div {
+    padding-bottom: 2.5rem;
+  }
+
+  .mg-drag > div {
+    width: 22rem;
+    max-width: 100%;
+    height: 27rem;
+    margin: 0 auto;
+  }
+
+  .mg-cost .cmp-wrap,
+  .mg-zoom {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.25rem;
+  }
+
+  .mg-lidar .cmp-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mg .mg-lidar h2 + p {
+    margin-top: 0.9rem;
+  }
+
+  .mg-zoom figure {
+    max-width: 36rem;
+  }
+
+  .mg-build {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mg-build h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .mg-build > :not(.mg-phone) {
+    grid-column: 1 / -1;
+  }
+
+  .mg-build .mg-phone {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .mg-cost,
+  .mg-lidar,
+  .mg-home {
+    padding: 3.5rem 0;
+  }
+
+  .mg-build,
+  .mg-trace {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .mg-pdf {
+    padding-bottom: 3.5rem;
+  }
+
+  .mg .mg-hero,
+  .mg-walk,
+  .mg-two {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+  }
+
+  .mg-build {
+    column-gap: 1rem;
+  }
+
+  .mg-cost th,
+  .mg-cost td {
+    padding: 0.85rem 0.6rem;
+  }
+
+  .mg-cost tbody th {
+    white-space: normal;
+  }
+
+  .mg-cost table ~ p {
+    padding-left: 0.6rem;
+  }
+
+  .mg-cost tbody td:nth-child(2) {
+    font-size: 1.05rem;
+  }
+
+  /* the three steps sit side by side, out to the edges of the screen: swipe */
+  .mg-lidar ol {
+    grid-template-columns: repeat(3, 16rem);
+    column-gap: 1rem;
+    margin: 2rem -1.25rem 0;
+    padding: 0 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 1.25rem;
+  }
+
+  .mg-lidar li {
+    scroll-snap-align: start;
+    scroll-snap-stop: always; /* one step to a flick */
+  }
+
+  /* the left part of the MacBook, out to the edge of the screen, so the list and the map are big enough to see */
+  .mg-mac {
+    margin-right: -1.25rem;
+    overflow: hidden;
+  }
+
+  .mg-mac img {
+    width: 42rem;
+    max-width: none;
+  }
+
+  /* on a phone, every iPhone is smaller */
+  .mg-walk .mg-phone {
+    width: 15rem;
+    justify-self: center;
+  }
+}
