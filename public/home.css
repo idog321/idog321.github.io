@@ -188,10 +188,15 @@ body { font-family: 'Inter', -apple-system, sans-serif; color: var(--ink); backg
 .freda .paper { fill: var(--paper); }
 .freda .dust circle { fill: #D2C8B8; stroke: rgba(70,58,44,0.75); stroke-width: 1.2; }
 .freda image { opacity: 0.9; }
-.footer nav { display: flex; gap: 2.2rem; flex-wrap: wrap; justify-content: center; }
-.footer a { color: #6E6C66; text-decoration: none; font-size: 0.88rem; }
-.footer a:first-child { color: var(--ink); font-weight: 600; }
-.footer .fine { font-size: 0.75rem; color: #A19F98; }
+/* The same four headings as every other page's footer (style.css says why). Freda walks on the headings. */
+.footer-map { display: grid; grid-template-columns: repeat(4, auto); column-gap: clamp(2rem, 5vw, 4.5rem); margin-top: 0.4rem; }
+.footer-map ul { list-style: none; }
+.footer-map h2, .footer-map li { font-family: inherit; font-size: 0.88rem; line-height: 1.85rem; letter-spacing: 0; }
+.footer a { color: #6E6C66; text-decoration: none; white-space: nowrap; }
+.footer h2 a { color: var(--ink); font-weight: 600; }
+.footer .fine { font-size: 0.75rem; color: #A19F98; text-align: center; line-height: 1.85rem; }
+.footer .fine span { white-space: nowrap; }
+.footer .fine a { margin-left: 1.1rem; }
 
 @media (max-width: 900px) {
   .features-grid { grid-template-columns: 1fr; }
@@ -266,8 +271,10 @@ body { font-family: 'Inter', -apple-system, sans-serif; color: var(--ink); backg
   .cta-pricing p { font-size: 0.9rem; }
 
   .footer { padding: 2rem 1.25rem 2.4rem; }
-  .footer nav { gap: 1.1rem 1.5rem; }
-  .footer a { font-size: 0.85rem; }
+  .footer-map { grid-template-columns: auto auto; column-gap: 2.75rem; row-gap: 1.1rem; }
+  .footer-map h2, .footer-map li { line-height: 2.1rem; }
+  .footer .fine span { display: block; }
+  .footer .fine a { font-size: 0.85rem; margin: 0 0.7rem; }
 }
 
 /* ---- 1.2: cards that open their recording, and the See it work carousel ---- */
@@ -351,3 +358,127 @@ body { font-family: 'Inter', -apple-system, sans-serif; color: var(--ink); backg
   .hl-dot[aria-selected="true"] { width: 44px; }
 }
 
+/* ---- Top bar ----
+   The list beside the wordmark holds Maps, Trail bands, Release notes, and Support. Under
+   840px the list no longer fits, so the bar folds there: the wordmark, the orange button,
+   and the phone menu. */
+@media (max-width: 840px) {
+  .nav-links,
+  .nav-right .nav-hide-sm {
+    display: none;
+  }
+}
+
+/* ---- The phone menu ----
+   Under 840px the bar holds the wordmark, the orange button and a menu button.
+   The menu is a <details>, so it opens and closes with no script; the few lines
+   of script on each page only close it when you tap somewhere else. It drops
+   from the bar's bottom edge and sits inside the bar, so it needs no z-index of
+   its own. Manual moves into it, at the top. */
+.nav-menu {
+  display: none;
+}
+
+@media (max-width: 840px) {
+  .nav-plain,
+  .nav-right .nav-manual {
+    display: none;
+  }
+
+  .nav-inner .nav-cta {
+    margin-left: auto;
+  }
+
+  .nav-menu {
+    display: block;
+    margin-left: 0.6rem;
+  }
+
+  .nav-menu summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    padding: 17px 9px;
+    border-radius: 8px;
+  }
+
+  .nav-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* three bars: the middle one, and its two shadows */
+  .nav-menu summary i {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-text, #23221F);
+    box-shadow: 0 6px 0 var(--color-text, #23221F), 0 -6px 0 var(--color-text, #23221F);
+  }
+
+  .nav-menu[open] summary {
+    background: rgba(35, 34, 31, 0.08);
+  }
+
+  .nav-menu ul {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 1.25rem 0.9rem;
+    background: #F6F4EF;
+    border-bottom: 1px solid rgba(35, 34, 31, 0.1);
+    box-shadow: 0 22px 30px rgba(35, 34, 31, 0.14);
+  }
+
+  .nav-menu li + li {
+    border-top: 1px solid rgba(35, 34, 31, 0.08);
+  }
+
+  .nav-menu ul a,
+  .nav-right .nav-menu ul a {
+    display: block;
+    padding: 0.8rem 0.25rem;
+    text-decoration: none;
+    text-shadow: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #23221F;
+  }
+
+  .nav-menu ul a span {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #5D5B55;
+  }
+
+  /* The front page's bar is clear over the photograph until you scroll. */
+  .nav-right .nav-menu {
+    margin-left: -0.4rem;
+  }
+
+  .nav-right .nav-menu summary i {
+    background: #fff;
+    box-shadow: 0 6px 0 #fff, 0 -6px 0 #fff;
+  }
+
+  .nav.scrolled .nav-right .nav-menu summary i,
+  .nav-right .nav-menu[open] summary i {
+    background: #23221F;
+    box-shadow: 0 6px 0 #23221F, 0 -6px 0 #23221F;
+  }
+
+  .nav-right .nav-menu[open] summary {
+    background: rgba(246, 244, 239, 0.92);
+  }
+}
+
+/* The smallest phones: the longest name in the footer takes two lines. */
+@media (max-width: 350px) {
+  .footer-map { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
+  .footer-map a { display: inline-block; line-height: 1.4; white-space: normal; }
+}
