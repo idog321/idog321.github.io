@@ -81,7 +81,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="home.css?v=19">
+  <link rel="stylesheet" href="home.css?v=20">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <!-- Safari paints SVG <img>s incrementally while they stream, and mask references
        don't resolve until the file is complete — a cold load flashes the card art
@@ -96,10 +96,23 @@
     <img class="logo-white" src="Images/Logo/wordmark_for_dark_background.png" alt="TopoKit">
     <img class="logo-color" src="Images/Logo/wordmark_for_light_background.png" alt="TopoKit">
     <div class="nav-right">
-      <a href="/manual/">Manual</a>
+      <a class="nav-manual" href="/manual/">Manual</a>
+      <a class="nav-hide-sm" href="/maps/">Maps</a>
+      <a class="nav-hide-sm" href="/bands/">Trail bands</a>
       <a class="nav-hide-sm" href="/release-notes/">Release notes</a>
       <a class="nav-hide-sm" href="/support">Support</a>
       <a href="https://apps.apple.com/us/app/topokit/id6761090144" class="nav-cta">Get TopoKit</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu"><i></i></summary>
+        <ul>
+          <li><a href="/manual/">Manual<span>How every part of TopoKit works</span></a></li>
+          <li><a href="/maps/">Maps<span>Free trail maps, and where to get more</span></a></li>
+          <li><a href="/bands/">Trail bands<span>A trail map on a waterproof slap band</span></a></li>
+          <li><a href="/compare/">Compare<span>TopoKit beside other map apps</span></a></li>
+          <li><a href="/release-notes/">Release notes<span>What changed in each version</span></a></li>
+          <li><a href="/support">Support<span>Get help or send feedback</span></a></li>
+        </ul>
+      </details>
     </div>
   </div>
 </nav>
@@ -320,17 +333,37 @@
 <footer class="footer">
   <div class="footer-inner">
     <img src="Images/Logo/wordmark_for_light_background.png" alt="TopoKit">
-    <nav>
-      <a href="/manual/">Manual</a>
-      <a href="/release-notes/">Release notes</a>
-      <a href="/maps/">Maps</a>
-      <a href="/compare/">Compare</a>
-      <a href="https://www.youtube.com/@TopoKitGIS">YouTube</a>
-      <a href="/support">Support</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
+    <nav class="footer-map" aria-label="Pages">
+      <div>
+        <h2><a href="/">TopoKit app</a></h2>
+        <ul>
+          <li><a href="/release-notes/">Release notes</a></li>
+          <li><a href="/compare/">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><a href="/maps/">Maps</a></h2>
+        <ul>
+          <li><a href="/maps/jdf/">Juan de Fuca Marine Trail</a></li>
+          <li><a href="/maps/sources/">Map sources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><a href="/bands/">Trail bands</a></h2>
+        <ul>
+          <li><a href="/bands/#shops">Where to buy</a></li>
+          <li><a href="/bands/#stock">For shops</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><a href="/support">Support</a></h2>
+        <ul>
+          <li><a href="/manual/">Manual</a></li>
+          <li><a href="https://www.youtube.com/@TopoKitGIS">YouTube</a></li>
+        </ul>
+      </div>
     </nav>
-    <span class="fine">Made in Canada. &nbsp;·&nbsp; © 2026 Nikolay Senilov</span>
+    <div class="fine"><span>TopoKit is made in Canada. &nbsp;·&nbsp; © 2026 Nikolay Senilov</span> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a></div>
   </div>
 </footer>
 
@@ -515,5 +548,12 @@ navState();
 </script>
 <script src="freda.js?v=4" defer></script>
 
+  <script>
+    // A tap anywhere else closes the phone menu.
+    document.addEventListener('click', function (e) {
+      var m = document.querySelector('.nav-menu');
+      if (m && m.open && !m.contains(e.target)) m.open = false;
+    });
+  </script>
 </body>
 </html>

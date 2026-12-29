@@ -1,0 +1,256 @@
+/* ---- The trail band, for someone who doesn't have one yet ----
+   One photo, the name, the price, and the shops; then the two sides, the film, and the
+   details. (The QR code on a band opens /maps/jdf/band/, which thanks the buyer instead.)
+   The type, the film, and the small print come from .trail and .band-use in style.css. */
+.buy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "photo head" "photo shops";
+  column-gap: 3.5rem;
+  margin: 0.75rem 0 5rem;
+}
+
+.buy-photo {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 8% 50%; /* both coils, and the flat band under them */
+  border-radius: 14px;
+}
+
+.buy-head {
+  grid-area: head;
+}
+
+/* The footer's "Where to buy" opens the top of the page, with the name and the price. */
+.buy-shops {
+  grid-area: shops;
+  scroll-margin-top: 100vh;
+}
+
+.trail .buy-price {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-logo);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.buy-price span {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.buy-head p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.trail .buy-shops h2 {
+  margin: 1.4rem 0 0.6rem;
+  font-size: 1.35rem;
+}
+
+.buy-shops ul {
+  list-style: none;
+}
+
+.buy-shops li {
+  border-top: 1px solid var(--color-border);
+  line-height: 1.5;
+}
+
+/* The whole row opens the map. */
+.trail .buy-shops a,
+.trail .buy-shops a:hover {
+  display: block;
+  padding: 0.65rem 0 0.7rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.buy-shops strong {
+  display: block;
+  font-weight: 600;
+}
+
+/* An address has to be easy to read, so the orange is only in the line under it. */
+.buy-shops span,
+.trail .facts a {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.22em;
+}
+
+.buy-shops a:hover span {
+  color: var(--color-text);
+}
+
+/* ---- The two sides ----
+   Photos only: the band's artwork stays off the site, so nobody can print a copy of it. */
+.sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 3.5rem;
+  margin-bottom: 4.5rem;
+}
+
+.sides img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.sides figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* ---- Details ---- */
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 3.5rem;
+  align-items: center;
+  margin-bottom: 4.5rem;
+}
+
+.facts img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 62%;
+  border-radius: 14px;
+}
+
+.facts dl {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facts dl div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--color-border);
+  line-height: 1.5;
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+}
+
+.trail .facts a {
+  color: inherit;
+}
+
+@media (max-width: 900px) {
+  /* The photo goes across the top, with the band and the shops side by side under it. */
+  .buy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "photo photo" "head shops";
+    column-gap: 2.5rem;
+    row-gap: 1.75rem;
+    margin-top: 0;
+    margin-bottom: 4rem;
+  }
+
+  .buy-photo {
+    aspect-ratio: 3 / 2;
+    object-position: 50% 35%;
+  }
+
+  .buy-shops {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .trail .buy-shops h2 {
+    margin-top: 0;
+  }
+
+  .sides,
+  .facts {
+    column-gap: 2.5rem;
+  }
+
+  .facts {
+    align-items: start;
+  }
+
+  .facts img {
+    aspect-ratio: 1;
+  }
+
+  .facts dl div {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  /* The name and "Where to buy" stand on one line. */
+  .buy-head,
+  .buy-shops {
+    align-self: baseline;
+  }
+
+  /* The words beside the film, as on a wide screen: any larger, and the film is soft. */
+  .band-use-flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas: ". film" "head film" "text film" ". film";
+    column-gap: 2.5rem;
+    row-gap: 0;
+  }
+
+  .trail .band-use-flip .band-use-head {
+    margin-bottom: 0.7rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .buy,
+  .sides,
+  .facts {
+    display: block;
+  }
+
+  .buy-photo {
+    aspect-ratio: 4 / 3;
+    object-position: 50% 50%;
+    margin-bottom: 1.2rem;
+  }
+
+  .trail .buy-head h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .trail .buy-shops h2 {
+    margin-top: 1.5rem;
+  }
+
+  .sides figure + figure {
+    margin-top: 1.5rem;
+  }
+
+  .trail .band-use {
+    margin-bottom: 4rem;
+  }
+
+  .facts img {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 1.75rem;
+  }
+}

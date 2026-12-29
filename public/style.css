@@ -105,6 +105,7 @@ body {
 
 .nav-links {
   display: flex;
+  font-size: 0.85rem;
   gap: 2rem;
   margin-left: auto;
   margin-right: 1.75rem;
@@ -1036,58 +1037,148 @@ body {
   padding: 3rem 1.5rem;
 }
 
-/* ---- Footer ---- */
+/* ---- Footer ----
+   Four headings, one for each thing the site is about, and each heading is a page of its
+   own. A new page goes under a heading, so the footer grows by a line and never by a
+   heading. The name, the year, and the legal pages stand beside the headings and are as
+   tall as they are. */
 .footer {
   margin-top: auto;
   border-top: 1px solid var(--color-border);
-  padding: 2.5rem 2rem;
+  padding: 2.5rem 2rem 2.75rem;
 }
 
 .footer-inner {
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) - 4rem);
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 4rem;
+}
+
+.footer-map {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  column-gap: 3rem;
+}
+
+.footer-own {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.footer-map ul {
+  list-style: none;
+}
+
+.footer-map h2,
+.footer-map li,
+.footer-legal {
+  font-size: 0.82rem;
+  line-height: 1.75rem;
+}
+
+.footer-map h2 {
+  font-weight: 600;
+}
+
+.footer a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.footer h2 a,
+.footer a:hover {
+  color: var(--color-text);
 }
 
 .footer-brand {
   font-family: var(--font-logo);
   font-size: 1.1rem;
+  line-height: 1.75rem;
   color: var(--color-text);
-  margin-bottom: 0.35rem;
 }
 
 .footer-copy {
   font-size: 0.78rem;
+  line-height: 1.75rem;
   color: var(--color-text-light);
 }
 
-/* The top bar and the footer used to carry the same five links, which made
-   both of them noise. The bar now carries only where you'd go next; the footer
-   is the whole map. One row, not columns: stacked groups made the footer three
-   times taller than the copyright line it sits beside. */
-.footer-links {
-  display: flex;
-  gap: 1.75rem;
-  flex-wrap: wrap;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  align-items: center;
+.footer-legal a + a {
+  margin-left: 1.25rem;
 }
 
-.footer-links a {
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
-  text-decoration: none;
-  transition: color 0.2s;
+@media (max-width: 980px) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+
+  .footer-map,
+  .footer-own {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .footer-map {
+    justify-content: space-between;
+  }
+
+  .footer-own {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.9rem;
+  }
+
+  .footer-brand {
+    display: none;
+  }
 }
 
-.footer-links a:hover {
-  color: var(--color-text);
+@media (max-width: 640px) {
+  .footer {
+    padding: 2rem 1.5rem 2rem;
+  }
+
+  .footer-map {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    row-gap: 1.25rem;
+  }
+
+  .footer-map h2,
+  .footer-map li,
+  .footer-legal {
+    font-size: 0.88rem;
+    line-height: 2.1rem;
+  }
+}
+
+/* The smallest phones: the longest name takes two lines, and the orange button gives the
+   wordmark some room. */
+@media (max-width: 350px) {
+  .nav-cta {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+
+  .footer-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-map a {
+    display: inline-block;
+    line-height: 1.4;
+    white-space: normal;
+  }
 }
 
 /* ---- Animations ---- */
@@ -1212,36 +1303,6 @@ body {
 
   .audience-grid {
     grid-template-columns: 1fr;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
-  }
-
-  .footer-links {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-}
-
-/* The footer gains a link with each new section. From eight links on, a phone
-   wraps them 4 + 3 + 1 and leaves the last one alone on its row. Laid out as
-   text instead, the browser evens the rows out. With fewer than eight links, or
-   in a browser without :has() or text-wrap: balance, nothing changes. */
-@media (max-width: 640px) {
-  .footer-links:has(li:nth-child(8)) {
-    display: block;
-    text-align: center;
-    text-wrap: balance;
-    line-height: 3.3;
-  }
-
-  .footer-links:has(li:nth-child(8)) li {
-    display: inline;
-    margin: 0 0.85rem;
-    white-space: nowrap;
   }
 }
 
@@ -3179,5 +3240,104 @@ p.trail-crumb a:hover {
 
   .maps-page .map-contribute-links {
     flex-direction: column;
+  }
+}
+
+/* ---- Top bar ----
+   The list beside the wordmark holds Maps, Trail bands, Release notes, and Support. Under
+   840px the list no longer fits, so the bar folds there: the wordmark, the orange button,
+   and the phone menu. */
+@media (max-width: 840px) {
+  .nav-links,
+  .nav-right .nav-hide-sm {
+    display: none;
+  }
+}
+
+/* ---- The phone menu ----
+   Under 840px the bar holds the wordmark, the orange button and a menu button.
+   The menu is a <details>, so it opens and closes with no script; the few lines
+   of script on each page only close it when you tap somewhere else. It drops
+   from the bar's bottom edge and sits inside the bar, so it needs no z-index of
+   its own. Manual moves into it, at the top. */
+.nav-menu {
+  display: none;
+}
+
+@media (max-width: 840px) {
+  .nav-plain,
+  .nav-right .nav-manual {
+    display: none;
+  }
+
+  .nav-inner .nav-cta {
+    margin-left: auto;
+  }
+
+  .nav-menu {
+    display: block;
+    margin-left: 0.6rem;
+  }
+
+  .nav-menu summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    padding: 17px 9px;
+    border-radius: 8px;
+  }
+
+  .nav-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* three bars: the middle one, and its two shadows */
+  .nav-menu summary i {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-text, #23221F);
+    box-shadow: 0 6px 0 var(--color-text, #23221F), 0 -6px 0 var(--color-text, #23221F);
+  }
+
+  .nav-menu[open] summary {
+    background: rgba(35, 34, 31, 0.08);
+  }
+
+  .nav-menu ul {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 1.25rem 0.9rem;
+    background: #F6F4EF;
+    border-bottom: 1px solid rgba(35, 34, 31, 0.1);
+    box-shadow: 0 22px 30px rgba(35, 34, 31, 0.14);
+  }
+
+  .nav-menu li + li {
+    border-top: 1px solid rgba(35, 34, 31, 0.08);
+  }
+
+  .nav-menu ul a,
+  .nav-right .nav-menu ul a {
+    display: block;
+    padding: 0.8rem 0.25rem;
+    text-decoration: none;
+    text-shadow: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #23221F;
+  }
+
+  .nav-menu ul a span {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #5D5B55;
   }
 }
