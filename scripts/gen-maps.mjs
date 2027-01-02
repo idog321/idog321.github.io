@@ -309,7 +309,7 @@ ${contribute}${data.outro ? `    <p class="map-outro">${inline(data.outro)}</p>\
       </nav>
       <div class="footer-own">
         <div class="footer-brand">TopoKit</div>
-        <div class="footer-copy">© 2026 Nikolay Senilov. All rights reserved.</div>
+        <div class="footer-copy">© 2026–2027 Nikolay Senilov. All rights reserved.</div>
         <div class="footer-legal"><a href="/privacy">Privacy Policy</a> <a href="/terms">Terms of Use</a></div>
       </div>
     </div>
