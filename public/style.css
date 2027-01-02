@@ -1825,7 +1825,7 @@ p.trail-crumb a:hover {
     display: block;
   }
 
-  /* The words may wrap where the column is narrow; the badge and the date don't. */
+  /* The words may wrap where the column is narrow; the badge and the orange words don't. */
   .trail-panel .maps-page .promo-words {
     white-space: normal;
   }
@@ -3169,7 +3169,7 @@ p.trail-crumb a:hover {
 }
 
 /* Stacks once its row no longer fits, as on the front page: the button over
-   the words, the date on its own line, the panel the column's full width. */
+   the words, the orange ones on a line of their own, the panel the column's full width. */
 @media (max-width: 680px) {
   .maps-page .promo {
     flex: 1;

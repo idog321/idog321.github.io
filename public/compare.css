@@ -73,7 +73,7 @@
   margin: 1.75rem 0 0;
 }
 
-/* The words may wrap where the column is narrow; the badge and the date don't. */
+/* The words may wrap where the column is narrow; the badge and the orange words don't. */
 .cmp-hero .maps-page .promo-words {
   white-space: normal;
 }
